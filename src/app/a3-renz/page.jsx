@@ -1,6 +1,6 @@
+"use client";
 
-'use client';
-import Link from "@mui/material/Link";
+import { Button, Stack, Link } from "@mui/material";
 import { RouterLink } from "src/routes/components";
 
 export default function Page() {
@@ -9,31 +9,28 @@ export default function Page() {
       <h1>Assignment 3: My New Page</h1>
 
       <p>
-        <strong>URL:</strong> /a3-yourname
+        <strong>URL:</strong> /a3-renz
       </p>
 
       <p>
-        <strong>File:</strong> src/app/a3-yourname/page.jsx
+        <strong>File:</strong> src/app/a3-renz/page.jsx
       </p>
 
-      <Link component={RouterLink} href="/">
-        Back to Home
-      </Link>
+      <Stack spacing={2} sx={{ mt: 3 }}>
+        {/* MUI Link using RouterLink */}
+        <Link component={RouterLink} href="/">
+          Back to Home
+        </Link>
+
+        {/* MUI Button also going to Home */}
+        <Button
+          variant="contained"
+          component={RouterLink}
+          href="/"
+        >
+          Go to Home
+        </Button>
+      </Stack>
     </main>
   );
 }
-import { Button, Stack, Typography } from '@mui/material';
-import { useRouter } from 'next/navigation';
-
-export default function CheckoutCancelPage() {
-  const router = useRouter();
-  return (
-    <Stack spacing={2} alignItems="center" sx={{ py: 8 }}>
-      <Button variant="contained" onClick={() => router.push('/checkout')}>
-        Back to checkout
-      </Button>
-    </Stack>
-  );
-}
-
-
