@@ -32,6 +32,7 @@ build
 .env.production.local
 *.yaml
 keys
+NEXT_PUBLIC_FIREBASE_EMULATOR=true
 
 # misc
 .DS_Store

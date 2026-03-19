@@ -29,6 +29,9 @@ const app =
       });
 
 const db = getFirestore(app);
+import { connectFirestoreEmulator } from "firebase/firestore";
+
+connectFirestoreEmulator(db, "localhost", 8080);
 
 async function seed() {
   const productRef = db.collection('products').doc();
