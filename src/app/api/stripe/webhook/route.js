@@ -47,3 +47,16 @@ export async function POST(req) {
     return NextResponse.json({ error: 'Webhook handler error' }, { status: 500 });
   }
 }
+
+export async function POST(req) {
+  const body = await req.json();
+  const name = body.name || 'stranger';
+  console.log('[POST /api/assignment5] body received =', body);
+
+  return NextResponse.json({
+    message: `Hello, ${name}! Your POST request was received.`,
+    method: 'POST',
+    received: body,
+    timestamp: new Date().toISOString(),
+  });
+}

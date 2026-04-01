@@ -33,6 +33,14 @@ build
 *.yaml
 keys
 
+#Server-side - tells firebase-admin (used in API routes) to use the local emulator.
+#Without these, API routes try to reach real Google Cloud and demand credentials.
+NEXT_PUBLIC_FIREBASE_EMULATOR=true
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+NEXT_PUBLIC_CODESPACE_NAME=
+
+emulators/
+
 # misc
 .DS_Store
 .vercel
