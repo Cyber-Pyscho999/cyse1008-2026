@@ -69,5 +69,5 @@ firebase-export-*/
 # Common Firebase local files
 .firebaserc
 firebase.json
-
+emulators/
 firestore.rules

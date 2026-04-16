@@ -29,7 +29,7 @@ export async function GET(req) {
 
     if (!stripeConfirmed) {
       // Payment not yet confirmed by Stripe — tell the client to keep polling
-      return NextResponse.json({
+        return NextResponse.json({
         ok: true,
         paid: false,
         status: session.status,
@@ -58,15 +58,16 @@ export async function GET(req) {
       }
     }
 
-    return NextResponse.json({
-      ok: true,
-      paid: true,
-      status: session.status,
-      payment_status: session.payment_status,
-      amount_total: session.amount_total,
-      currency: session.currency,
-      orderId,
-    });
+  return NextResponse.json({
+  ok: true,
+  paid: true,
+  status: session.status,
+  payment_status: session.payment_status,
+  amount_total: session.amount_total,
+  currency: session.currency,
+  customer_email: session.customer_email ?? session.customer_details?.email ?? null,
+  orderId,
+});
   } catch (err) {
     return NextResponse.json({ error: err.message || 'Stripe error' }, { status: 400 });
   }
